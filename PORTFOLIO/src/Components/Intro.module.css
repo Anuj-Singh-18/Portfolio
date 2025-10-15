@@ -1,0 +1,81 @@
+.container{
+  position: relative;
+  display: flex;
+  align-items: center; 
+  justify-content: space-between;
+  margin-top: 50px;
+  z-index: 1;
+  margin-left: 10%;
+  margin-right: 10%;
+}
+.content{
+  display: flex;
+  flex-direction: column;
+  align-items:flex-start;
+  z-index: 1;
+  color: aliceblue;
+}
+.title{
+  font-size: 70px;
+  font-weight: 900;
+  margin-bottom: 33px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: white;
+}
+.description{
+  font-size: 30px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  margin-bottom: 50px;
+}
+.contactBtn{
+  text-decoration: none;
+  background-color: rgb(113, 180, 113);
+  color: black;
+  border-radius: 100px;
+  font-size: 30px;
+  font-weight: 600;
+  padding: 17px 26px;
+}
+.profile{
+  height: 400px;
+  width: 400px;
+  border-radius: 50%;
+  object-fit: cover;
+  z-index: 1;
+}
+.topBlur{
+  position: absolute;
+  width: 50vw;
+  height: 50vw;
+  min-height: 300px;
+  min-width: 300px;
+  top: -120x;
+  left: 10vw;
+  border: 760px;
+  background: rgba(75, 112, 187, 0.7);
+  filter: blur(100px);
+  z-index: 0;
+}
+.bottomBlur{
+  position: absolute;
+  width: 70vw;
+  height: 50vw;
+  min-height: 350px;
+  min-width: 250px;
+  top: 264px;
+  right: -25vw;
+  border: 760px;
+  background: rgba(75, 112, 187, 0.7);
+  filter: blur(100px);
+  z-index: 0;
+}
+
+@media screen and (max-width:830px){
+  .container{
+    flex-direction: column-reverse;
+  }
+  .content{
+    align-items: center;
+  }
+}
+

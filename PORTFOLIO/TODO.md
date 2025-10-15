@@ -1,0 +1,6 @@
+- [x] Move image files to public/ folder
+- [x] Update Intro.jsx image src
+- [x] Update Projects.jsx image srcs
+- [x] Update Experience.jsx image srcs
+- [x] Update Contact.jsx image srcs
+- [x] Update About.jsx image srcs
