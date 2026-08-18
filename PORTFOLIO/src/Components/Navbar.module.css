@@ -1,73 +1,175 @@
-.navbar{
-  position: relative;
+.header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 18px 6%;
+  background: rgba(8, 20, 38, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 35px;
-  z-index: 2;
-  margin: 0 10%; 
-}
-.title{
-  font-size: 30px;
-  font-weight: 600;
-  text-decoration: none;
-  color:aliceblue;
-}
-.menu{
-  display: flex;
-}  
-.menuItems{
-  list-style-type: none;
-  display: flex;
-  gap: 47px;
-}
-.menuItems a{
-  text-decoration: none;
-  font-size: 25px;
-  color: aliceblue;
-}
-.menuBtn{
-  font-size: 35px;
-  color: aliceblue;
+  position: relative;
 }
 
-@media screen and (max-width: 830px){
-  .navbar{
-    flex-direction: column;
-    align-items: flex-start;
+.logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  transition: 0.3s ease;
+}
+
+.logoAccent {
+  color: #4ade80;
+}
+
+.logo:hover {
+  transform: translateY(-2px);
+}
+
+.menuItems {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menuItems li {
+  margin: 0;
+  padding: 0;
+}
+
+.menuItems a {
+  display: block;
+  padding: 9px 15px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.menuItems a:hover {
+  color: #ffffff;
+  background: rgba(74, 222, 128, 0.1);
+  transform: translateY(-1px);
+}
+
+.menuItems .contactLink {
+  margin-left: 6px;
+  color: #081426;
+  background: #4ade80;
+  font-weight: 700;
+  padding: 10px 18px;
+}
+
+.menuItems .contactLink:hover {
+  color: #081426;
+  background: #86efac;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(74, 222, 128, 0.18);
+}
+
+.menuButton {
+  display: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 25px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  transition: 0.25s ease;
+}
+
+.menuButton:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #4ade80;
+}
+
+/* =========================
+   Mobile Navbar
+========================= */
+
+@media screen and (max-width: 830px) {
+  .header {
+    padding: 15px 5%;
   }
-  .menu{
+
+  .navbar {
+    width: 100%;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  .menuButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1002;
+  }
+
+  .menuItems {
     position: absolute;
+    top: calc(100% + 12px);
     right: 0;
-    margin-right: 10%;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 11px;
-    z-index: 3;
-  }
-  .menuBtn{
-    display: block;
-    cursor: pointer;
-    /* margin-left: 400px; */
-  }
-  .menuItems{
+    width: 210px;
     display: none;
     flex-direction: column;
-    align-items: center;
-    gap: 13px;
-    border-radius: 10px;
-    background-color: rgb(25,25,109);
-    background: linear-gradient(0deg, rgba(25,25,109,0.2) 0%,rgba(25,25,109,1)100%);
-    padding: 24px 33px;
-    box-shadow:  0 0 4px 0 rgba(0,0,0,0.25);
+    align-items: stretch;
+    gap: 5px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    background: rgba(12, 29, 52, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.3);
   }
-  .menuOpen{
+
+  .menuOpen {
     display: flex;
-    z-index: 1;
+  }
+
+  .menuItems a {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 9px;
+  }
+
+  .menuItems .contactLink {
+    margin: 5px 0 0;
+    text-align: center;
   }
 }
 
-li:hover{
-  border-radius: 5px;
-  border-bottom: 4px solid rgb(74, 219, 125);
+@media screen and (max-width: 400px) {
+  .header {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .menuItems {
+    width: 190px;
+  }
 }

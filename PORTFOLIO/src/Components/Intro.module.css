@@ -1,81 +1,357 @@
-.container{
+.container {
   position: relative;
+  min-height: calc(100vh - 80px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 6% 100px;
   display: flex;
-  align-items: center; 
+  align-items: center;
   justify-content: space-between;
-  margin-top: 50px;
+  gap: 70px;
+  overflow: hidden;
   z-index: 1;
-  margin-left: 10%;
-  margin-right: 10%;
 }
-.content{
+
+/* =========================
+   Content
+========================= */
+
+.content {
+  position: relative;
+  max-width: 680px;
   display: flex;
   flex-direction: column;
-  align-items:flex-start;
-  z-index: 1;
-  color: aliceblue;
+  align-items: flex-start;
+  z-index: 2;
 }
-.title{
-  font-size: 70px;
-  font-weight: 900;
-  margin-bottom: 33px;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  color: white;
-}
-.description{
-  font-size: 30px;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  margin-bottom: 50px;
-}
-.contactBtn{
-  text-decoration: none;
-  background-color: rgb(113, 180, 113);
-  color: black;
-  border-radius: 100px;
-  font-size: 30px;
+
+.greeting {
+  margin-bottom: 8px;
+  color: #4ade80;
+  font-size: 18px;
   font-weight: 600;
-  padding: 17px 26px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
-.profile{
-  height: 400px;
-  width: 400px;
+
+.title {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-size: clamp(56px, 7vw, 88px);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -3px;
+}
+
+.title span {
+  color: #4ade80;
+}
+
+.role {
+  margin: 0 0 22px;
+  color: #cbd5e1;
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.description {
+  max-width: 620px;
+  margin: 0 0 34px;
+  color: #94a3b8;
+  font-size: 17px;
+  line-height: 1.8;
+  font-weight: 400;
+}
+
+/* =========================
+   Buttons
+========================= */
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.primaryBtn,
+.contactBtn,
+.resumeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 13px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* View My Work */
+
+.primaryBtn {
+  color: #081426;
+  background: #4ade80;
+}
+
+.primaryBtn:hover {
+  color: #081426;
+  background: #86efac;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(74, 222, 128, 0.2);
+}
+
+/* Contact Me */
+
+.contactBtn {
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.contactBtn:hover {
+  color: #ffffff;
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.08);
+  transform: translateY(-3px);
+}
+
+/* Resume */
+
+.resumeBtn {
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.5);
+  background: transparent;
+}
+
+.resumeBtn:hover {
+  color: #081426;
+  border-color: #4ade80;
+  background: #4ade80;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(74, 222, 128, 0.15);
+}
+
+/* =========================
+   Profile Image
+========================= */
+
+.imageWrapper {
+  position: relative;
+  width: 390px;
+  height: 390px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.profile {
+  position: relative;
+  width: 330px;
+  height: 330px;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center;
+  border: 4px solid rgba(74, 222, 128, 0.8);
+  box-shadow:
+    0 0 0 12px rgba(74, 222, 128, 0.05),
+    0 20px 60px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+}
+
+.imageGlow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: rgba(74, 222, 128, 0.18);
+  filter: blur(55px);
   z-index: 1;
 }
-.topBlur{
+
+/* =========================
+   Background Glow
+========================= */
+
+.topBlur {
   position: absolute;
-  width: 50vw;
-  height: 50vw;
-  min-height: 300px;
-  min-width: 300px;
-  top: -120x;
-  left: 10vw;
-  border: 760px;
-  background: rgba(75, 112, 187, 0.7);
-  filter: blur(100px);
+  width: 420px;
+  height: 420px;
+  top: -180px;
+  left: 10%;
+  border-radius: 50%;
+  background: rgba(50, 100, 180, 0.16);
+  filter: blur(90px);
   z-index: 0;
-}
-.bottomBlur{
-  position: absolute;
-  width: 70vw;
-  height: 50vw;
-  min-height: 350px;
-  min-width: 250px;
-  top: 264px;
-  right: -25vw;
-  border: 760px;
-  background: rgba(75, 112, 187, 0.7);
-  filter: blur(100px);
-  z-index: 0;
+  pointer-events: none;
 }
 
-@media screen and (max-width:830px){
-  .container{
-    flex-direction: column-reverse;
+.bottomBlur {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  right: -180px;
+  bottom: -180px;
+  border-radius: 50%;
+  background: rgba(74, 222, 128, 0.08);
+  filter: blur(100px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media screen and (max-width: 950px) {
+  .container {
+    gap: 35px;
+    padding-left: 5%;
+    padding-right: 5%;
   }
-  .content{
+
+  .imageWrapper {
+    width: 320px;
+    height: 320px;
+  }
+
+  .profile {
+    width: 275px;
+    height: 275px;
+  }
+
+  .imageGlow {
+    width: 230px;
+    height: 230px;
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media screen and (max-width: 830px) {
+  .container {
+    min-height: auto;
+    padding: 45px 6% 70px;
+    flex-direction: column-reverse;
+    justify-content: center;
+    gap: 28px;
+    text-align: center;
+  }
+
+  .content {
+    width: 100%;
+    max-width: 600px;
     align-items: center;
   }
+
+  .greeting {
+    margin-bottom: 6px;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+  }
+
+  .title {
+    margin-bottom: 10px;
+    font-size: clamp(44px, 13vw, 62px);
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .role {
+    margin-bottom: 17px;
+    font-size: 20px;
+    line-height: 1.35;
+  }
+
+  .description {
+    margin-bottom: 26px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .buttons {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .imageWrapper {
+    width: 245px;
+    height: 245px;
+  }
+
+  .profile {
+    width: 205px;
+    height: 205px;
+  }
+
+  .imageGlow {
+    width: 175px;
+    height: 175px;
+  }
 }
 
+/* =========================
+   Small Mobile
+========================= */
+
+@media screen and (max-width: 480px) {
+  .container {
+    padding-top: 40px;
+    padding-bottom: 60px;
+    gap: 25px;
+  }
+
+  .imageWrapper {
+    width: 220px;
+    height: 220px;
+  }
+
+  .profile {
+    width: 185px;
+    height: 185px;
+  }
+
+  .imageGlow {
+    width: 155px;
+    height: 155px;
+  }
+
+  .title {
+    font-size: 45px;
+  }
+
+  .role {
+    font-size: 18px;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .buttons {
+    max-width: 270px;
+  }
+
+  .primaryBtn,
+  .contactBtn,
+  .resumeBtn {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 18px;
+    font-size: 15px;
+  }
+}

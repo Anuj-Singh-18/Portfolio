@@ -1,47 +1,73 @@
+import { useState } from "react";
 import styles from "./Navbar.module.css";
-import React, { useState } from "react";
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
   return (
-    <nav className={styles.navbar}>
-      <a className={styles.title} href="/">
-        Portfolio
-      </a>
-      <div className={styles.menu}>
-        <a onClick={() => setMenuOpen(!menuOpen)}>
-          <i className={`bi bi-list ${styles.menuBtn}`}></i>
+    <header className={styles.header}>
+      <nav className={styles.navbar}>
+        <a className={styles.logo} href="#home" onClick={closeMenu}>
+          <span>Anuj</span>
+          <span className={styles.logoAccent}>.</span>
         </a>
-        <ul
-          className={`nav justify-content-end ${styles.menuItems} ${
-            menuOpen && styles.menuOpen
-          }`}
-          onClick={() => setMenuOpen(false)}
+
+        <button
+          className={styles.menuButton}
+          type="button"
+          aria-label={
+            menuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}
         >
-          <li className="nav-item">
-            <a className="nav-link active" aria-current="page" href="#about">
+          <i className={`bi ${menuOpen ? "bi-x-lg" : "bi-list"}`}></i>
+        </button>
+
+        <ul
+          className={`${styles.menuItems} ${menuOpen ? styles.menuOpen : ""}`}
+        >
+          <li>
+            <a href="#home" onClick={closeMenu}>
+              Home
+            </a>
+          </li>
+
+          <li>
+            <a href="#about" onClick={closeMenu}>
               About
             </a>
           </li>
-          <li className="nav-item">
-            <a className="nav-link" href="#skills">
+
+          <li>
+            <a href="#skills" onClick={closeMenu}>
               Skills
             </a>
           </li>
-          <li className="nav-item">
-            <a className="nav-link" href="#projects">
+
+          <li>
+            <a href="#projects" onClick={closeMenu}>
               Projects
             </a>
           </li>
-          <li className="nav-item">
-            <a className="nav-link" href="#Contact">
+
+          <li>
+            <a
+              href="#contact"
+              className={styles.contactLink}
+              onClick={closeMenu}
+            >
               Contact
             </a>
           </li>
         </ul>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 };
+
 export default Navbar;

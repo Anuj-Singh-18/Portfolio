@@ -1,52 +1,72 @@
 import styles from "./About.module.css";
-//import "bootstrap/dist/css/bootstrap.min.css";
 
 const About = () => {
   return (
-    <>
-      <section className={styles.container} id="about">
-        <h2 className={styles.title}>About</h2>
-        <div className={styles.content}>
-          <ul className={styles.aboutItems}>
-            <li className={styles.aboutItem}>
-              <img src="/cursorIcon.png" alt="image"></img>
-              <div className={styles.aboutItemtext}>
-                <h3>Introduction</h3>
-                <p>
-                  I'm a frontend web developer with expertise in building
-                  responsive and optimized sites. As a fresher, I’m eager to
-                  keep learning, improving my skills, and contributing to
-                  impactful web projects.
-                </p>
-              </div>
-            </li>
-            <li className={styles.aboutItem}>
-              <img src="/serverIcon.png" alt="image"></img>
-              <div className={styles.aboutItemtext}>
-                <h3>Journey</h3>
-                <p>
-                  I started my journey in web development by experimenting with
-                  small projects, gradually improving my skills and exploring
-                  modern frameworks like React. I enjoy the process of
-                  problem-solving and bringing creativity into coding.
-                </p>
-              </div>
-            </li>
-            <li className={styles.aboutItem}>
-              <img src="/goal.png" alt="image"></img>
-              <div className={styles.aboutItemtext}>
-                <h3>Goals</h3>
-                <p>
-                  As a fresher, my goal is to work on exciting projects where I
-                  can apply my skills, learn from experienced professionals, and
-                  grow into a versatile frontend developer.
-                </p>
-              </div>
-            </li>
-          </ul>
+    <section className={styles.container} id="about">
+      <div className={styles.heading}>
+        <p className={styles.eyebrow}>Get to know me</p>
+        <h2 className={styles.title}>
+          About <span>Me</span>
+        </h2>
+        <p className={styles.subtitle}>
+          A little about my journey, what I enjoy building, and where I want to
+          grow as a developer.
+        </p>
+      </div>
+
+      <div className={styles.content}>
+        <div className={styles.aboutItems}>
+          <article className={styles.aboutItem}>
+            <div className={styles.iconWrapper}>
+              <img src="/cursorIcon.png" alt="" />
+            </div>
+
+            <div className={styles.aboutItemText}>
+              <h3>Introduction</h3>
+              <p>
+                I'm a frontend web developer focused on building responsive,
+                user-friendly and optimized websites. As a B.Tech IT student and
+                fresher, I'm eager to learn, improve my skills and contribute to
+                meaningful web projects.
+              </p>
+            </div>
+          </article>
+
+          <article className={styles.aboutItem}>
+            <div className={styles.iconWrapper}>
+              <img src="/serverIcon.png" alt="" />
+            </div>
+
+            <div className={styles.aboutItemText}>
+              <h3>My Journey</h3>
+              <p>
+                I started my web development journey by experimenting with small
+                projects and gradually expanding my skills. Exploring
+                technologies like JavaScript and React has helped me develop a
+                strong interest in problem-solving and building interactive web
+                experiences.
+              </p>
+            </div>
+          </article>
+
+          <article className={styles.aboutItem}>
+            <div className={styles.iconWrapper}>
+              <img src="/goal.png" alt="" />
+            </div>
+
+            <div className={styles.aboutItemText}>
+              <h3>My Goals</h3>
+              <p>
+                My goal is to begin my career in a professional development
+                environment where I can apply my skills, learn from experienced
+                developers and grow into a versatile frontend developer.
+              </p>
+            </div>
+          </article>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };
+
 export default About;

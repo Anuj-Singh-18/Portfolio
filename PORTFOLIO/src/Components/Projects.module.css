@@ -1,59 +1,294 @@
-.container{
+.container {
   position: relative;
-  background-color: rgba(12, 12, 12, 0.6);
-  border-radius: 15px;
-  padding: 73px;
-  margin-top: 125px;
+  max-width: 1200px;
+  margin: 80px auto 0;
+  padding: 80px 6%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background: rgba(15, 30, 52, 0.55);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
   z-index: 1;
-  /* margin-left: 10%;
-  margin-right: 10%; */
 }
-.title {
-  color: white;
-  font-size: 35px;
+
+/* =========================
+   Heading
+========================= */
+
+.heading {
+  max-width: 700px;
+  margin-bottom: 45px;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: #4ade80;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1.75px;
+  letter-spacing: 2px;
   text-transform: uppercase;
 }
-.projects{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  margin-top: 15px;
-  padding: 20px; 
+
+.title {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-size: clamp(36px, 5vw, 52px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -1.5px;
 }
-.project{
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  width: 50%;
-  background-color: rgb(57, 72, 72);
-  margin-top: 30px;
+
+.title span {
+  color: #4ade80;
 }
-.image{
-  height: 100%;
+
+.subtitle {
+  max-width: 620px;
+  margin: 0;
+  color: #94a3b8;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* =========================
+   Projects Grid
+========================= */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
   width: 100%;
 }
 
-.project:hover{
-  transform: scale(1.1);
-  transition: 1s;
+/* =========================
+   Project Card
+========================= */
+
+.project {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
-.projectTitle{
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+.project:hover {
+  transform: translateY(-8px);
+  border-color: rgba(74, 222, 128, 0.4);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================
+   Project Image
+========================= */
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  background: #111d2e;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.project:hover .image {
+  transform: scale(1.05);
+}
+
+/* =========================
+   Project Content
+========================= */
+
+.projectContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px;
+}
+
+.projectTitle {
+  margin: 0 0 10px;
+  color: #f8fafc;
+  font-size: 21px;
+  line-height: 1.35;
   font-weight: 700;
-  font-size: 25px;
-  color: white;
 }
 
+.description {
+  margin: 0 0 18px;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.7;
+}
 
-@media screen and (max-width:830px){
-  .project{
-    height: 100%;
-    width: 100%;
+/* =========================
+   Technology Tags
+========================= */
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.technologies span {
+  padding: 6px 10px;
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  border-radius: 6px;
+  color: #86efac;
+  background: rgba(74, 222, 128, 0.06);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================
+   Project Buttons
+========================= */
+
+.projectLinks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.liveButton,
+.githubButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.liveButton {
+  color: #081426;
+  background: #4ade80;
+}
+
+.liveButton:hover {
+  color: #081426;
+  background: #86efac;
+  transform: translateY(-2px);
+}
+
+.githubButton {
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.githubButton:hover {
+  color: #ffffff;
+  border-color: rgba(74, 222, 128, 0.5);
+  background: rgba(74, 222, 128, 0.08);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media screen and (max-width: 800px) {
+  .container {
+    margin-left: 5%;
+    margin-right: 5%;
+    padding: 60px 5%;
   }
-  .projectTitle{
-    overflow: hidden;
+
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+  .imageWrapper {
+    height: 260px;
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media screen and (max-width: 550px) {
+  .container {
+    margin-top: 60px;
+    padding: 50px 5%;
+    border-radius: 18px;
+  }
+
+  .heading {
+    margin-bottom: 35px;
+  }
+
+  .title {
+    font-size: 38px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+
+  .projects {
+    gap: 18px;
+  }
+
+  .imageWrapper {
+    height: 210px;
+  }
+
+  .projectContent {
+    padding: 20px;
+  }
+
+  .projectTitle {
+    font-size: 19px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .projectLinks {
+    flex-wrap: wrap;
+  }
+
+  .liveButton,
+  .githubButton {
+    flex: 1;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .imageWrapper {
+    height: 180px;
+  }
+
+  .liveButton,
+  .githubButton {
+    width: 100%;
+    flex: none;
   }
 }
